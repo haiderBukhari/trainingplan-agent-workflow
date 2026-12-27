@@ -1,6 +1,6 @@
-# Weekwise - a task-specific training-plan agent workflow
+# Weekwise - training-plan agent workflow
 
-Built for the **aitrainingplan.app engineering application task**. This is an independent exercise, not a change to that website or an affiliated product.
+A local demo of a multi-step workflow for generating, reviewing and exporting structured training plans.
 
 **What runs:** a Python/FastAPI application with a planner role, an independent reviewer role, a deterministic constraint gate, one bounded repair, and Markdown + ICS exports. A small browser interface exposes each handoff and its artifacts.
 
@@ -94,5 +94,4 @@ app/export.py       Markdown and ICS, escaping and line folding
 web/index.html      no-build interface with explicit fixture/live label
 tests/              unit, orchestration, HTTP and optional browser checks
 examples/           outputs from actual local fixture runs
-APPLICATION.md      draft form answers and follow-up work
 ```
