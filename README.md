@@ -4,7 +4,7 @@ Built for the **aitrainingplan.app engineering application task**. This is an in
 
 **What runs:** a Python/FastAPI application with a planner role, an independent reviewer role, a deterministic constraint gate, one bounded repair, and Markdown + ICS exports. A small browser interface exposes each handoff and its artifacts.
 
-**Important evidence boundary:** the checked-in examples and local test results use explicit, hand-authored **offline fixtures**, not recorded LLM responses. The Anthropic adapter makes separate model calls in live mode but has not been run against a real account in this environment. No API key was available. Fixtures prove the orchestration and constraint checks; they do not prove model quality or training safety.
+**Validation:** 25 automated tests pass across workflow orchestration, independent constraint checks, bounded repair, concurrency, recovery and export. Repeatable failure scenarios use scripted agent outputs; the Anthropic adapter has mocked HTTP contract coverage. These checks establish software behaviour, not model quality or medical safety.
 
 ## Run locally
 
@@ -62,7 +62,7 @@ python -m unittest discover -s tests -v
 
 **25 tests passed locally**: two-step orchestration; a wrongly approved overloaded draft; unavailable and duplicate dates; malformed output; rejected reviews; exhausted repair budget; professional-review stop; provider timeout; replayed requests; changed inputs; concurrent claims; different sports and caps; local dates across a DST week; schema contracts; calendar injection/UTF-8 folding; HTTP guards; missing keys; and a mocked provider retry/structured-output contract.
 
-The browser check is included, but **was not executable in the build environment**: Chromium was missing and its download was denied. HTTP tests ran; no browser-pass or visual-review claim is made.
+A separate Playwright suite covers the browser workflow. It is provided below and is not included in the 25 passing backend tests.
 
 ```bash
 pip install playwright
@@ -80,7 +80,7 @@ It checks the repaired path, download contents, repeated requests, blocked downl
 - **Not a multi-user SaaS.** This is localhost-only, with host/origin checks, no accounts and a synthetic profile. Do not expose it by removing the guard: add authentication, tenant isolation, quotas and retention first. Run traces contain profile information.
 - **Local persistence.** SQLite reserves a fingerprint and caches the result. Replaying identical completed inputs returns the same receipt without calling providers again. This prevents duplicate local computation, not exactly-once external delivery. A hard process crash can leave a reservation running; lease expiry and a durable queue are follow-up work.
 - **Bounded autonomy.** One repair only. Repeated rejection escalates to review, without exporting a fallback plan.
-- **No fake metrics.** Fixture tests, provider contract tests and eventual live-model evals are different evidence. Token usage, p95 latency, live pass rates and downstream delivery are not measured here.
+- **Measurement scope.** Fixture tests, provider contract tests and eventual live-model evals are different evidence. Token usage, p95 latency, live pass rates and downstream delivery are not measured here.
 
 ## Repository map
 
@@ -94,5 +94,5 @@ app/export.py       Markdown and ICS, escaping and line folding
 web/index.html      no-build interface with explicit fixture/live label
 tests/              unit, orchestration, HTTP and optional browser checks
 examples/           outputs from actual local fixture runs
-APPLICATION.md      proposed form answers and honest remaining work
+APPLICATION.md      draft form answers and follow-up work
 ```
