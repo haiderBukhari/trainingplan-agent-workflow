@@ -1,0 +1,164 @@
+{
+  "run_id": "2eefe1454b054c948dd305fd0776e316",
+  "mode": "fixture",
+  "provider": "offline fixtures (no model calls)",
+  "cache_hit": false,
+  "status": "blocked",
+  "trace": [
+    {
+      "step": "intake",
+      "status": "passed",
+      "message": "Validated local week, available days and user-configured caps",
+      "elapsed_ms": 0,
+      "artifact": {
+        "athlete_id": "synthetic-athlete",
+        "sport": "running",
+        "goal": "Keep a consistent routine within my available time.",
+        "week_start": "2027-01-04",
+        "timezone": "Asia/Karachi",
+        "available_days": [
+          0,
+          2,
+          4,
+          6
+        ],
+        "weekly_minutes_cap": 180,
+        "session_minutes_cap": 60,
+        "max_hard_sessions": 1,
+        "previous_completed_minutes": 150,
+        "recent_completion_percent": 80,
+        "needs_professional_review": false
+      }
+    },
+    {
+      "step": "planner",
+      "status": "completed",
+      "message": "Separate planner step returned a structured draft",
+      "elapsed_ms": 0,
+      "artifact": {
+        "sport": "running",
+        "reported_total_minutes": 120,
+        "rationale": "Synthetic fixture respecting configured time and availability constraints.",
+        "sessions": [
+          {
+            "day": "2027-01-04",
+            "title": "Easy running session",
+            "minutes": 240,
+            "intensity": "easy",
+            "instructions": "Synthetic demo session. Adapt the activity to your ability; stop if unwell. This is not medical or coaching advice."
+          },
+          {
+            "day": "2027-01-06",
+            "title": "Easy running session",
+            "minutes": 240,
+            "intensity": "easy",
+            "instructions": "Synthetic demo session. Adapt the activity to your ability; stop if unwell. This is not medical or coaching advice."
+          },
+          {
+            "day": "2027-01-08",
+            "title": "Easy running session",
+            "minutes": 240,
+            "intensity": "easy",
+            "instructions": "Synthetic demo session. Adapt the activity to your ability; stop if unwell. This is not medical or coaching advice."
+          }
+        ]
+      }
+    },
+    {
+      "step": "reviewer",
+      "status": "accepted",
+      "message": "Independent reviewer decision; never sufficient on its own",
+      "elapsed_ms": 0,
+      "artifact": {
+        "accepted": true,
+        "reasons": []
+      }
+    },
+    {
+      "step": "constraint_gate",
+      "status": "rejected",
+      "message": "Recomputed workload and checked availability, dates, duplicates and intensity policy",
+      "elapsed_ms": 0,
+      "artifact": [
+        "TOTAL_MISMATCH: reported 120, actual 720",
+        "WEEKLY_CAP: actual 720 exceeds 180",
+        "SESSION_CAP: session exceeds the user's time limit",
+        "SESSION_CAP: session exceeds the user's time limit",
+        "SESSION_CAP: session exceeds the user's time limit"
+      ]
+    },
+    {
+      "step": "repairer",
+      "status": "completed",
+      "message": "Separate repairer step returned a structured draft",
+      "elapsed_ms": 0,
+      "artifact": {
+        "sport": "running",
+        "reported_total_minutes": 120,
+        "rationale": "Synthetic fixture respecting configured time and availability constraints.",
+        "sessions": [
+          {
+            "day": "2027-01-04",
+            "title": "Easy running session",
+            "minutes": 240,
+            "intensity": "easy",
+            "instructions": "Synthetic demo session. Adapt the activity to your ability; stop if unwell. This is not medical or coaching advice."
+          },
+          {
+            "day": "2027-01-06",
+            "title": "Easy running session",
+            "minutes": 240,
+            "intensity": "easy",
+            "instructions": "Synthetic demo session. Adapt the activity to your ability; stop if unwell. This is not medical or coaching advice."
+          },
+          {
+            "day": "2027-01-08",
+            "title": "Easy running session",
+            "minutes": 240,
+            "intensity": "easy",
+            "instructions": "Synthetic demo session. Adapt the activity to your ability; stop if unwell. This is not medical or coaching advice."
+          }
+        ]
+      }
+    },
+    {
+      "step": "reviewer",
+      "status": "accepted",
+      "message": "Independent reviewer decision; never sufficient on its own",
+      "elapsed_ms": 0,
+      "artifact": {
+        "accepted": true,
+        "reasons": []
+      }
+    },
+    {
+      "step": "constraint_gate",
+      "status": "rejected",
+      "message": "Recomputed workload and checked availability, dates, duplicates and intensity policy",
+      "elapsed_ms": 0,
+      "artifact": [
+        "TOTAL_MISMATCH: reported 120, actual 720",
+        "WEEKLY_CAP: actual 720 exceeds 180",
+        "SESSION_CAP: session exceeds the user's time limit",
+        "SESSION_CAP: session exceeds the user's time limit",
+        "SESSION_CAP: session exceeds the user's time limit"
+      ]
+    },
+    {
+      "step": "human_review",
+      "status": "blocked",
+      "message": "Repair budget exhausted. No plan or calendar was exported.",
+      "elapsed_ms": 0,
+      "artifact": [
+        "TOTAL_MISMATCH: reported 120, actual 720",
+        "WEEKLY_CAP: actual 720 exceeds 180",
+        "SESSION_CAP: session exceeds the user's time limit",
+        "SESSION_CAP: session exceeds the user's time limit",
+        "SESSION_CAP: session exceeds the user's time limit"
+      ]
+    }
+  ],
+  "plan": null,
+  "export": null,
+  "role_calls": 4
+}

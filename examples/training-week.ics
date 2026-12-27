@@ -1,0 +1,35 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Training Plan Workflow Demo//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:b878bda2980f6ff66873858d@trainingplan-demo.local
+DTSTAMP:20261227T180607Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:Easy running session
+DESCRIPTION:40 minutes\; easy. Synthetic demo session. Adapt the activity t
+ o your ability\; stop if unwell. This is not medical or coaching advice. D
+ emo only\; review before use.
+END:VEVENT
+BEGIN:VEVENT
+UID:4f1d634c25d6767d23632e47@trainingplan-demo.local
+DTSTAMP:20261227T180607Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:Easy running session
+DESCRIPTION:40 minutes\; easy. Synthetic demo session. Adapt the activity t
+ o your ability\; stop if unwell. This is not medical or coaching advice. D
+ emo only\; review before use.
+END:VEVENT
+BEGIN:VEVENT
+UID:db57460d4d4efd4229149440@trainingplan-demo.local
+DTSTAMP:20261227T180607Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+SUMMARY:Easy running session
+DESCRIPTION:40 minutes\; easy. Synthetic demo session. Adapt the activity t
+ o your ability\; stop if unwell. This is not medical or coaching advice. D
+ emo only\; review before use.
+END:VEVENT
+END:VCALENDAR

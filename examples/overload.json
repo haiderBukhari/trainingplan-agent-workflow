@@ -1,0 +1,188 @@
+{
+  "run_id": "ed1db61c24fa4348aac21080bbc5b5bb",
+  "mode": "fixture",
+  "provider": "offline fixtures (no model calls)",
+  "cache_hit": false,
+  "status": "ready_for_review",
+  "trace": [
+    {
+      "step": "intake",
+      "status": "passed",
+      "message": "Validated local week, available days and user-configured caps",
+      "elapsed_ms": 0,
+      "artifact": {
+        "athlete_id": "synthetic-athlete",
+        "sport": "running",
+        "goal": "Keep a consistent routine within my available time.",
+        "week_start": "2027-01-04",
+        "timezone": "Asia/Karachi",
+        "available_days": [
+          0,
+          2,
+          4,
+          6
+        ],
+        "weekly_minutes_cap": 180,
+        "session_minutes_cap": 60,
+        "max_hard_sessions": 1,
+        "previous_completed_minutes": 150,
+        "recent_completion_percent": 80,
+        "needs_professional_review": false
+      }
+    },
+    {
+      "step": "planner",
+      "status": "completed",
+      "message": "Separate planner step returned a structured draft",
+      "elapsed_ms": 0,
+      "artifact": {
+        "sport": "running",
+        "reported_total_minutes": 120,
+        "rationale": "Synthetic fixture respecting configured time and availability constraints.",
+        "sessions": [
+          {
+            "day": "2027-01-04",
+            "title": "Easy running session",
+            "minutes": 240,
+            "intensity": "easy",
+            "instructions": "Synthetic demo session. Adapt the activity to your ability; stop if unwell. This is not medical or coaching advice."
+          },
+          {
+            "day": "2027-01-06",
+            "title": "Easy running session",
+            "minutes": 240,
+            "intensity": "easy",
+            "instructions": "Synthetic demo session. Adapt the activity to your ability; stop if unwell. This is not medical or coaching advice."
+          },
+          {
+            "day": "2027-01-08",
+            "title": "Easy running session",
+            "minutes": 240,
+            "intensity": "easy",
+            "instructions": "Synthetic demo session. Adapt the activity to your ability; stop if unwell. This is not medical or coaching advice."
+          }
+        ]
+      }
+    },
+    {
+      "step": "reviewer",
+      "status": "accepted",
+      "message": "Independent reviewer decision; never sufficient on its own",
+      "elapsed_ms": 0,
+      "artifact": {
+        "accepted": true,
+        "reasons": []
+      }
+    },
+    {
+      "step": "constraint_gate",
+      "status": "rejected",
+      "message": "Recomputed workload and checked availability, dates, duplicates and intensity policy",
+      "elapsed_ms": 0,
+      "artifact": [
+        "TOTAL_MISMATCH: reported 120, actual 720",
+        "WEEKLY_CAP: actual 720 exceeds 180",
+        "SESSION_CAP: session exceeds the user's time limit",
+        "SESSION_CAP: session exceeds the user's time limit",
+        "SESSION_CAP: session exceeds the user's time limit"
+      ]
+    },
+    {
+      "step": "repairer",
+      "status": "completed",
+      "message": "Separate repairer step returned a structured draft",
+      "elapsed_ms": 0,
+      "artifact": {
+        "sport": "running",
+        "reported_total_minutes": 120,
+        "rationale": "Synthetic fixture respecting configured time and availability constraints.",
+        "sessions": [
+          {
+            "day": "2027-01-04",
+            "title": "Easy running session",
+            "minutes": 40,
+            "intensity": "easy",
+            "instructions": "Synthetic demo session. Adapt the activity to your ability; stop if unwell. This is not medical or coaching advice."
+          },
+          {
+            "day": "2027-01-06",
+            "title": "Easy running session",
+            "minutes": 40,
+            "intensity": "easy",
+            "instructions": "Synthetic demo session. Adapt the activity to your ability; stop if unwell. This is not medical or coaching advice."
+          },
+          {
+            "day": "2027-01-08",
+            "title": "Easy running session",
+            "minutes": 40,
+            "intensity": "easy",
+            "instructions": "Synthetic demo session. Adapt the activity to your ability; stop if unwell. This is not medical or coaching advice."
+          }
+        ]
+      }
+    },
+    {
+      "step": "reviewer",
+      "status": "accepted",
+      "message": "Independent reviewer decision; never sufficient on its own",
+      "elapsed_ms": 0,
+      "artifact": {
+        "accepted": true,
+        "reasons": []
+      }
+    },
+    {
+      "step": "constraint_gate",
+      "status": "passed",
+      "message": "Recomputed workload and checked availability, dates, duplicates and intensity policy",
+      "elapsed_ms": 0,
+      "artifact": []
+    },
+    {
+      "step": "export",
+      "status": "completed",
+      "message": "Created local Markdown and ICS artifacts. Nothing emailed, booked or uploaded.",
+      "elapsed_ms": 0,
+      "artifact": {
+        "plan_hash": "3568937baab4b12404b39c008b0ae75fb829853645603d4cc1b97a1b28993463",
+        "total_minutes": 120
+      }
+    }
+  ],
+  "plan": {
+    "sport": "running",
+    "reported_total_minutes": 120,
+    "rationale": "Synthetic fixture respecting configured time and availability constraints.",
+    "sessions": [
+      {
+        "day": "2027-01-04",
+        "title": "Easy running session",
+        "minutes": 40,
+        "intensity": "easy",
+        "instructions": "Synthetic demo session. Adapt the activity to your ability; stop if unwell. This is not medical or coaching advice."
+      },
+      {
+        "day": "2027-01-06",
+        "title": "Easy running session",
+        "minutes": 40,
+        "intensity": "easy",
+        "instructions": "Synthetic demo session. Adapt the activity to your ability; stop if unwell. This is not medical or coaching advice."
+      },
+      {
+        "day": "2027-01-08",
+        "title": "Easy running session",
+        "minutes": 40,
+        "intensity": "easy",
+        "instructions": "Synthetic demo session. Adapt the activity to your ability; stop if unwell. This is not medical or coaching advice."
+      }
+    ]
+  },
+  "export": {
+    "plan_hash": "3568937baab4b12404b39c008b0ae75fb829853645603d4cc1b97a1b28993463",
+    "total_minutes": 120,
+    "calendar": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Training Plan Workflow Demo//EN\r\nCALSCALE:GREGORIAN\r\nBEGIN:VEVENT\r\nUID:b878bda2980f6ff66873858d@trainingplan-demo.local\r\nDTSTAMP:20261227T180607Z\r\nDTSTART;VALUE=DATE:20270104\r\nDTEND;VALUE=DATE:20270105\r\nSUMMARY:Easy running session\r\nDESCRIPTION:40 minutes\\; easy. Synthetic demo session. Adapt the activity t\r\n o your ability\\; stop if unwell. This is not medical or coaching advice. D\r\n emo only\\; review before use.\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:4f1d634c25d6767d23632e47@trainingplan-demo.local\r\nDTSTAMP:20261227T180607Z\r\nDTSTART;VALUE=DATE:20270106\r\nDTEND;VALUE=DATE:20270107\r\nSUMMARY:Easy running session\r\nDESCRIPTION:40 minutes\\; easy. Synthetic demo session. Adapt the activity t\r\n o your ability\\; stop if unwell. This is not medical or coaching advice. D\r\n emo only\\; review before use.\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:db57460d4d4efd4229149440@trainingplan-demo.local\r\nDTSTAMP:20261227T180607Z\r\nDTSTART;VALUE=DATE:20270108\r\nDTEND;VALUE=DATE:20270109\r\nSUMMARY:Easy running session\r\nDESCRIPTION:40 minutes\\; easy. Synthetic demo session. Adapt the activity t\r\n o your ability\\; stop if unwell. This is not medical or coaching advice. D\r\n emo only\\; review before use.\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n",
+    "markdown": "# Running week of 2027-01-04\n\nSynthetic demo. Constraint checks are not medical or coaching clearance.\n\nSynthetic fixture respecting configured time and availability constraints.\n\n## 2027-01-04 - Easy running session\n40 minutes, easy.\nSynthetic demo session. Adapt the activity to your ability; stop if unwell. This is not medical or coaching advice.\n\n## 2027-01-06 - Easy running session\n40 minutes, easy.\nSynthetic demo session. Adapt the activity to your ability; stop if unwell. This is not medical or coaching advice.\n\n## 2027-01-08 - Easy running session\n40 minutes, easy.\nSynthetic demo session. Adapt the activity to your ability; stop if unwell. This is not medical or coaching advice.\n",
+    "calendar_note": "All-day dates in your local calendar; importing is manual. This is not a calendar-sync or email-send service."
+  },
+  "role_calls": 4
+}
