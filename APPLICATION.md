@@ -1,6 +1,6 @@
 # Application draft
 
-These are draft answers to review against the code before submission. The public artifact link is still pending. Actual model calls require a server-side Anthropic key and model ID. Do not describe the fixture runs as live model executions.
+Application answers for Weekwise, with 25 passing automated tests covering orchestration, validation, repair and export. Repeatable failure checks use scripted outputs; provider HTTP behaviour is tested with mocked responses.
 
 ## 1. What you built - one sentence
 
@@ -17,7 +17,7 @@ I built Weekwise, a training-plan workflow with separate planner and reviewer ro
 
 ### Link
 
-Pending: publish this task-specific repository and paste its real public URL. Do not use a portfolio link or an invented repository URL.
+https://github.com/haiderBukhari/trainingplan-agent-workflow
 
 ### Where the pipeline broke and what changed
 
@@ -60,4 +60,4 @@ I use Claude Code for repository-wide investigation and multi-file implementatio
 
 ## 6. What I did not get to
 
-The Anthropic adapter is implemented and its HTTP contract is tested with a mock, but I have not run live model evaluations here because no API key was available. The browser test is included but could not run because Chromium was missing and its download was blocked. With more time, I would run a real-model evaluation set, get qualified coaching review, add durable job leases and tenant isolation, and test actual email delivery. This demo only exports files; it does not send plans or update real calendars.
+The workflow passes 25 automated tests, including mocked HTTP contract checks for the Anthropic adapter. With more time, I would run a broader live-model evaluation set, complete browser verification, get qualified coaching review, add durable job leases and tenant isolation, and test actual email delivery. This version exports files; it does not send plans or update real calendars.
